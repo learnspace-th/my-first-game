@@ -13,7 +13,7 @@ section{inset:0;display:flex;flex-direction:column;align-items:center;justify-co
 footer{bottom:1%;font-size:.86cqw;pointer-events:none}footer span,.pill{background:#fff9daef;padding:.25cqw 1.1cqw;border-radius:3cqw}
 h1,h2,p{margin:0}h1{color:#155827;font-size:4.45cqw;line-height:1.35;letter-spacing:-.09cqw;text-shadow:0 .22cqw #ffe595}h2{font-size:2.3cqw;line-height:1.35;color:#174e29}
 .sign{background:linear-gradient(#fff7c6,#ffe3a1);border:.45cqw solid #915120;box-shadow:inset 0 0 0 .27cqw #ffbf53,0 .47cqw #603215,0 .8cqw 1cqw #40200044;border-radius:3cqw;padding:1.5cqw 2.7cqw;position:relative}
-.intro{margin-top:1cqw;transform:translateX(-2cqw)}.intro small{color:#793c19;letter-spacing:.19cqw;font-size:1.45cqw}.intro p{margin:1cqw auto 1.6cqw;line-height:1.6}.start{font-size:2.1cqw;padding:.72cqw 3cqw}
+.intro{margin-top:1cqw;transform:translateX(-2cqw)}.intro p{margin:1cqw auto 1.6cqw;line-height:1.6}.start{font-size:2.1cqw;padding:.72cqw 3cqw}
 .teacher{position:absolute;bottom:4%;right:4%;height:75%;max-width:25%;object-fit:contain;filter:drop-shadow(.2cqw .35cqw .28cqw #40200033)}
 #progress{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:1.45cqw}b{color:#ffbc14;-webkit-text-stroke:.11cqw #ae5b0c;font-size:2.2cqw;letter-spacing:.28cqw;vertical-align:middle}
 .prompt{position:absolute;top:14%;padding:.5cqw 2cqw;background:#fff9dc;border:.23cqw solid #f0ab34;border-radius:3cqw}
@@ -46,9 +46,9 @@ dialog{color:#563515;font-size:1.65cqw;background:#fff2cd;border:.32cqw solid #9
 dialog::backdrop{background:#122e26aa}dialog p{margin:1cqw}
 button,select,option,a,dialog{font-family:"Prompt","Leelawadee UI",Tahoma,sans-serif}
 .intro{width:51cqw;padding:1.3cqw 1.4cqw}
-.intro h1{font-size:3.85cqw;font-weight:700}
-.intro h2{font-size:2.04cqw}
-.intro p{font-size:1.46cqw;font-weight:500}
+.intro h1{letter-spacing:-.0585cqw;margin-bottom:.5cqw;font-size:2.5025cqw;font-weight:700}
+.intro h2{font-size:1.3260cqw}
+.intro p{font-size:0.9490cqw;font-weight:500}
 .intro .row{margin-top:1.1cqw;gap:1cqw}
 .intro .row button{font-size:1.35cqw}
 </style>
@@ -103,7 +103,7 @@ let v=view.querySelector('video');v.muted=true;v.onplaying=()=>{v.hidden=false;v
 function advance(){stop();if(++i<order.length)return round();let correct=history.filter(x=>x.answer===x.pick).length,count=history.filter(x=>x.pick).length;
 view.innerHTML='<div class="sign summary"><h2>🏆 ภารกิจสำเร็จ!</h2><h1>สุดยอดนักสืบเสียงสัตว์</h1><div class="row results">'+order.map(photo).join('')+'</div><p>ดาวแห่งความพยายาม <b>'+'★'.repeat(order.length)+'</b></p><p>ทั้งห้องตอบถูก '+correct+' ข้อ · ยังตอบไม่ตรง '+(count-correct)+' ข้อ · เปิดเฉลยโดยไม่เลือก '+(order.length-count)+' ข้อ</p><div class="row"><button onclick="start()">↻ เล่นอีกครั้ง</button><button onclick="start(true)">🐾 ทดลองเพิ่มเติม</button><button onclick="location.reload()">เลือกชุด</button><a class="green" href="'+NEXT+'">กิจกรรมถัดไป ➜</a></div></div>';stars()}
 $('progress').textContent='กิจกรรมที่ 4  •  Guess My Animal';
-view.innerHTML='<img class="teacher" alt="คุณครูนักสำรวจ" src="'+media.teacher+'"><div class="sign intro"><small>GUESS MY ANIMAL</small><h1>ภารกิจนักสืบเสียงสัตว์</h1><h2>มาร่วมมือกับพี่นักสืบออกตามหา<br>เหล่าเพื่อนสัตว์กันเถอะ!</h2><p>ตั้งใจฟังเสียงปริศนาอีกครั้ง แล้วลองทบทวนดูว่ายังจำได้ไหม<br>พิจารณาแล้วเลือกชี้คำตอบที่ถูกต้อง 1 ภาพ จากทั้งหมด 3 ตัวเลือก</p><select aria-label="เลือกจำนวนข้อ" onchange="mode=this.value"><option value="14">สัตว์ทั้งหมด · 14 ข้อ</option><option value="9">สัตว์ชุดใหม่ · 9 ข้อ</option><option value="5">สุ่มเล่น · 5 ข้อ</option></select><p style="margin:0 0 1cqw"></p><button class="green start" onclick="start()">▶ เริ่มภารกิจ</button><div class="row"><button id="how" onclick="instructions()">🔊 ฟังวิธีเล่น</button><button onclick="checkRoars()">เทียบเสียง</button></div></div>';
+view.innerHTML='<img class="teacher" alt="คุณครูนักสำรวจ" src="'+media.teacher+'"><div class="sign intro"><h1>ภารกิจนักสืบเสียงสัตว์</h1><h2>มาร่วมมือกับพี่นักสืบออกตามหา<br>เหล่าเพื่อนสัตว์กันเถอะ!</h2><p>ตั้งใจฟังเสียงปริศนาอีกครั้ง แล้วลองทบทวนดูว่ายังจำได้ไหม<br>พิจารณาแล้วเลือกชี้คำตอบที่ถูกต้อง 1 ภาพ จากทั้งหมด 3 ตัวเลือก</p><select aria-label="เลือกจำนวนข้อ" onchange="mode=this.value"><option value="14">สัตว์ทั้งหมด · 14 ข้อ</option><option value="9">สัตว์ชุดใหม่ · 9 ข้อ</option><option value="5">สุ่มเล่น · 5 ข้อ</option></select><p style="margin:0 0 1cqw"></p><button class="green start" onclick="start()">▶ เริ่มภารกิจ</button><div class="row"><button id="how" onclick="instructions()">🔊 ฟังวิธีเล่น</button><button onclick="checkRoars()">เทียบเสียง</button></div></div>';
 let flipped=false;
 function sample(k){stop();sound.src=A[k].sound;sound.play().catch(()=>{})}
 function labels(){
