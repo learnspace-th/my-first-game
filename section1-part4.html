@@ -69,35 +69,12 @@ const sound=new Audio();
 function shuffle(a){a=[...a];for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a}
 function ping(){try{ctx??=new AudioContext();ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=870;g.gain.value=.05;g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.19);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2)}catch{}}
 document.addEventListener('click',e=>{if(e.target.closest('button,a'))ping()},true);
-let narration=null;
-const guide='เด็ก ๆ คะ กดเริ่มภารกิจ แล้วกดฟังเสียงสัตว์ ตั้งใจฟังให้ดีนะคะ เมื่อภาพทั้งสามปรากฏขึ้น ให้ชี้ภาพสัตว์ที่ตรงกับเสียงที่ได้ยิน ถ้ายังไม่แน่ใจ กดฟังอีกครั้งได้เลย แล้วรอคุณครูกดเฉลยนะคะ';
-function quiet(){
- if(!narration)return;
- narration=null;
- window.speechSynthesis?.cancel();
- if($('how'))$('how').textContent='🔊 ฟังวิธีเล่น';
-}
 function instructions(){
- if(narration){quiet();return}
- stop();
- const synth=window.speechSynthesis;
- const fallback=()=>alert('เครื่องนี้เล่นเสียงภาษาไทยไม่ได้\n\n'+guide);
- if(!synth||!window.SpeechSynthesisUtterance)return fallback();
- const u=new SpeechSynthesisUtterance(guide);
- u.lang='th-TH';u.rate=.9;
- const thai=synth.getVoices().find(v=>v.lang.startsWith('th'));
- if(thai)u.voice=thai;
- narration=u;$('how').textContent='■ หยุดฟัง';
- u.onend=u.onerror=e=>{
- if(narration!==u)return;
- narration=null;$('how').textContent='🔊 ฟังวิธีเล่น';
- if(e.type==='error')fallback()
- };
- synth.speak(u);
+ if(introActive){stopIntro();return}
+ introTrack.currentTime=0;
+ playIntro();
 }
-window.speechSynthesis?.getVoices();
-window.addEventListener?.('pagehide',quiet);
-function stop(){stopIntro();quiet();token++;sound.pause();sound.onended=null;document.querySelector('video')?.pause()}
+function stop(){stopIntro();token++;sound.pause();sound.onended=null;document.querySelector('video')?.pause()}
 $('full').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{alert('กรุณาใช้โหมดเต็มจอของเบราว์เซอร์')}};
 let mode='14';
 function start(extraMode=false){stop();$('introSwitch').style.display='none';extra=extraMode;order=extra?shuffle(keys).slice(0,3):shuffle(mode==='9'?added:keys).slice(0,+mode);i=0;history=[];round()}
@@ -145,6 +122,8 @@ const introBackup='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU5Lj
 let introActive=false, introID=0, backupUsed=false;
 function introState(on){
  introActive=on;
+ const how=$('how');
+ if(how){how.textContent=on?'■ หยุดฟัง':'🔊 ฟังวิธีเล่น';how.setAttribute('aria-pressed',String(on))}
  const button=$('introSwitch');
  button.textContent=on?'🔇 ปิดเสียง':'🔊 เปิดเสียง';
  button.setAttribute('aria-pressed',String(on));
