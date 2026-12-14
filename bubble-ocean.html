@@ -89,12 +89,24 @@
     }
 
     #sound {
-        cursor:pointer; border:2px solid #0782aa; background:#fff;
-        color:#103d60; font:inherit; font-weight:bold;
-        margin:14px auto 0; padding:9px 20px; border-radius:30px;
+        cursor: pointer;
+        border: 2px solid #0782aa;
+        background: #fff;
+        color: #103d60;
+        font: inherit;
+        font-weight: bold;
+        margin: 14px auto 0;
+        padding: 9px 20px;
+        border-radius: 30px;
     }
-    #sound:not([hidden]) {display:block}
-    #sound:hover {background:#e4faff}
+
+    #sound:not([hidden]) {
+        display: block
+    }
+
+    #sound:hover {
+        background: #e4faff
+    }
 
     p {
         font-size: clamp(1rem, 1.52vw, 1.45rem);
@@ -208,25 +220,27 @@
             player.mute();
             player.playVideo();
         }
-        const player = new YT.Player('player', {events: {
-            onReady({target}) {
-                const state = target.getPlayerState();
-                if (state === 1) started = true;
-                if (!started && state !== 3) target.playVideo();
-                setTimeout(() => {
-                    if (!started && [-1, 2, 5].includes(target.getPlayerState())) retryMuted(target);
-                }, 1800);
-            },
-            onAutoplayBlocked({target}) { retryMuted(target); },
-            onStateChange({target, data}) {
-                if (data === 1) {
-                    started = true;
-                    sound.textContent = '🔊 เปิดเสียง';
-                    sound.hidden = !target.isMuted();
-                }
-            },
-            onError() { started = true; sound.hidden = true; }
-        }});
+        const player = new YT.Player('player', {
+            events: {
+                onReady({ target }) {
+                    const state = target.getPlayerState();
+                    if (state === 1) started = true;
+                    if (!started && state !== 3) target.playVideo();
+                    setTimeout(() => {
+                        if (!started && [-1, 2, 5].includes(target.getPlayerState())) retryMuted(target);
+                    }, 1800);
+                },
+                onAutoplayBlocked({ target }) { retryMuted(target); },
+                onStateChange({ target, data }) {
+                    if (data === 1) {
+                        started = true;
+                        sound.textContent = '🔊 เปิดเสียง';
+                        sound.hidden = !target.isMuted();
+                    }
+                },
+                onError() { started = true; sound.hidden = true; }
+            }
+        });
         sound.onclick = () => {
             player.unMute();
             if (player.getVolume() === 0) player.setVolume(70);
@@ -236,4 +250,5 @@
     }
 </script>
 <script async src="https://www.youtube.com/iframe_api"></script>
+
 </html>
