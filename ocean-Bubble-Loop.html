@@ -78,9 +78,7 @@
         box-shadow: 0 0 0 5px #ffffffdd, 0 12px 26px #16548030
     }
 
-    iframe,
-    button,
-    .scene {
+    iframe {
         width: 100%;
         height: 100%;
         border: 0;
@@ -90,28 +88,13 @@
         padding: 0
     }
 
-    button {
-        background: transparent;
-        cursor: pointer;
-        display: grid;
-        place-items: center
+    #sound {
+        cursor:pointer; border:2px solid #0782aa; background:#fff;
+        color:#103d60; font:inherit; font-weight:bold;
+        margin:14px auto 0; padding:9px 20px; border-radius:30px;
     }
-
-    button svg {
-        width: 12%;
-        min-width: 56px;
-        filter: drop-shadow(0 5px 6px #00376255);
-        transition: .2s
-    }
-
-    button:hover svg {
-        transform: scale(1.09)
-    }
-
-    button:focus-visible {
-        outline: 5px solid gold;
-        outline-offset: -7px
-    }
+    #sound:not([hidden]) {display:block}
+    #sound:hover {background:#e4faff}
 
     p {
         font-size: clamp(1rem, 1.52vw, 1.45rem);
@@ -198,94 +181,12 @@
 <main>
     <h1>ประตูฟองสบู่มหัศจรรย์</h1>
     <figure>
-        <svg class="scene" viewBox="0 0 960 540" aria-hidden="true">
-            <defs>
-                <linearGradient id="sea" x2="0" y2="1">
-                    <stop stop-color="#78efe9" />
-                    <stop offset=".48" stop-color="#12b6dc" />
-                    <stop offset="1" stop-color="#0962a9" />
-                </linearGradient>
-                <linearGradient id="fish" x2=".2" y2="1">
-                    <stop stop-color="#ffe454" />
-                    <stop offset=".55" stop-color="#ff982b" />
-                    <stop offset="1" stop-color="#fa5625" />
-                </linearGradient>
-                <linearGradient id="pink" x2=".3" y2="1">
-                    <stop stop-color="#ffb5ce" />
-                    <stop offset="1" stop-color="#ef508c" />
-                </linearGradient>
-                <radialGradient id="bubble">
-                    <stop offset=".6" stop-color="white" stop-opacity=".04" />
-                    <stop offset=".94" stop-color="#aefaff" stop-opacity=".5" />
-                    <stop offset="1" stop-color="white" />
-                </radialGradient>
-                <g id="b">
-                    <circle r="20" fill="url(#bubble)" />
-                    <ellipse cx="-8" cy="-11" rx="5" ry="2.7" fill="white" transform="rotate(-15)" />
-                </g>
-                <g id="eye">
-                    <ellipse rx="16" ry="21" fill="white" />
-                    <ellipse cx="2" cy="2" rx="11" ry="15" fill="#132e51" />
-                    <circle cx="5" cy="-4" r="4.5" fill="white" />
-                </g>
-                <path id="weed"
-                    d="M0 0Q-58-65-36-163Q-36-117-3-79Q-30-158 19-221Q-2-154 21-102Q24-145 64-164Q31-111 40-68Q49-110 94-117Q52-69 42 0Z" />
-                <g id="coral" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round">
-                    <path
-                        d="M0 0Q-24-68 3-145M-10-51Q-56-58-52-106M-8-75Q33-81 36-129M-3-111Q-25-120-23-151M29-100Q59-103 61-126" />
-                </g>
-            </defs>
-            <path fill="url(#sea)" d="M0 0H960V540H0Z" />
-            <path fill="#fff" opacity=".14"
-                d="M216 0H305L61 400ZM347 0H375L220 411ZM467 0H603L784 482ZM630 0H680L922 339Z" />
-            <path fill="#fff" opacity=".23" d="M0 0H960V30Q810 6 735 27T501 22T283 33T0 21Z" />
-            <path fill="#0968a5" opacity=".55"
-                d="M0 211Q76 246 104 372Q174 326 289 457Q475 385 652 441Q781 308 838 357Q874 233 960 220V540H0Z" />
-            <use href="#weed" transform="translate(900 490) scale(1.3)" fill="#087c91" />
-            <use href="#weed" transform="translate(39 479) scale(1.2)" fill="#089ca1" />
-            <path fill="#ffe4a0" d="M0 451Q138 407 326 476T682 466T960 453V540H0Z" />
-            <path fill="#fff0bf" d="M0 512Q137 438 404 493T960 473V540H0Z" />
-            <use href="#coral" transform="translate(96 496) rotate(-13)" color="#ff7767" />
-            <use href="#coral" transform="translate(880 516) rotate(13)" color="#bd86ed" />
-            <use href="#weed" transform="translate(3 551) scale(.9)" fill="#26c7ab" />
-            <use href="#weed" transform="translate(943 551) scale(-.68 .68)" fill="#42daba" />
-            <g transform="translate(241 236) rotate(9)">
-                <path fill="url(#fish)"
-                    d="M-69 0Q-176-117-141-10Q-178 102-69 17M-60-43Q-34-129 25-57M-33 47Q-12 113 21 55" />
-                <ellipse rx="105" ry="72" fill="url(#fish)" />
-                <path fill="#fff6dc"
-                    d="M-73-51Q-44 0-73 51L-91 36Q-75 0-91-36ZM-18-71Q-49 1-16 71L14 71Q-16 0 12-71Z" />
-                <path d="M-2 16Q-83-18-49 32Q-34 53-2 16" fill="url(#fish)" />
-                <use href="#eye" x="44" y="-13" />
-                <use href="#eye" x="83" y="-13" />
-                <path d="M47 15Q64 38 80 15" fill="none" stroke="#783520" stroke-width="5" stroke-linecap="round" />
-                <ellipse cx="29" cy="14" rx="12" ry="6" fill="#ff6a57" />
-            </g>
-            <g transform="translate(718 288) rotate(-8)">
-                <path
-                    d="M-48 30Q-96 107-122 43M-32 41Q-68 132-88 93M-14 51Q-37 144-52 113M47 30Q96 107 122 43M32 41Q68 132 88 93M14 51Q37 144 52 113M-6 52Q-8 114-24 98M6 52Q8 114 24 98"
-                    fill="none" stroke="url(#pink)" stroke-width="25" stroke-linecap="round" />
-                <ellipse cy="-11" rx="88" ry="84" fill="url(#pink)" />
-                <ellipse cx="32" cy="-67" rx="19" ry="9" transform="rotate(21 32 -67)" fill="#ffd5df" />
-                <use href="#eye" x="-50" y="-10" />
-                <use href="#eye" x="7" y="-10" />
-                <path d="M-34 13Q-21 33-7 13" stroke="#82204b" stroke-width="5" stroke-linecap="round" fill="none" />
-                <g fill="#fb5380">
-                    <ellipse cx="-65" cy="14" rx="12" ry="6" />
-                    <ellipse cx="29" cy="14" rx="12" ry="6" />
-                </g>
-            </g>
-            <g id="foam"></g>
-        </svg>
-        <button aria-label="เล่นวิดีโอ ประตูฟองสบู่มหัศจรรย์"><svg viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="48" fill="white" />
-                <path fill="#008abd" d="M38 31Q38 24 45 28L75 46Q81 50 75 54L45 72Q38 76 38 69Z" />
-            </svg></button>
-    </figure>
-    <template id="player"><iframe title="ประตูฟองสบู่มหัศจรรย์"
-            src="https://www.youtube.com/embed/tsrgaROmBVI?autoplay=1&playsinline=1&rel=0"
+        <iframe id="player" title="ประตูฟองสบู่มหัศจรรย์"
+            src="https://www.youtube.com/embed/tsrgaROmBVI?autoplay=1&amp;playsinline=1&amp;rel=0&amp;enablejsapi=1"
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </figure>
+    <button id="sound" type="button" hidden>🔊 เปิดเสียง</button>
     <p>เรียนรู้เรื่องรูปร่าง ลักษณะ และการเคลื่อนไหวของสัตว์น้ำ 6 ชนิด <b>ปลา ปู กุ้ง หอย แมงกะพรุน และหมึกสาย</b></p>
     <a id="direct" href="https://youtu.be/tsrgaROmBVI" target="_blank" rel="noopener">เปิดดูบน YouTube</a>
 </main>
@@ -293,11 +194,46 @@
     for (const [x, y, d] of [[3, 35, 4], [8, 25, 1.7], [6, 66, 2.3], [1, 78, 6], [90, 8, 4], [95, 21, 2], [90, 57, 6], [94, 76, 2.5], [87, 81, 1.4]]) {
         const orb = document.createElement('i'); orb.style.cssText = 'left:' + x + '%;top:' + y + '%;width:' + d + 'vw;height:' + d + 'vw'; document.body.append(orb)
     }
-    document.querySelector('#foam').innerHTML = [[55, 96, 1.7], [109, 138, .59], [353, 222, .4], [375, 192, .7], [355, 136, 1.13], [395, 96, .4], [546, 61, .8], [864, 112, 1.65], [844, 170, .65], [594, 234, .55], [610, 192, .89], [174, 376, .8], [202, 343, .36], [344, 418, 1.3], [393, 377, .53], [563, 423, .4], [838, 350, .4], [788, 78, .33]].map(([x, y, s]) => '<use href="#b" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"/>').join('')
-    document.querySelector('button')?.addEventListener('click', () => {
-        document.querySelector('figure').replaceChildren(document.querySelector('#player').content.cloneNode(true))
-
-    })
+    function onYouTubeIframeAPIReady() {
+        const sound = document.getElementById('sound');
+        let started = false, retried = false;
+        function retryMuted(player) {
+            if (started) return;
+            sound.hidden = false;
+            if (retried) {
+                sound.textContent = '▶ เล่นพร้อมเสียง';
+                return;
+            }
+            retried = true;
+            player.mute();
+            player.playVideo();
+        }
+        const player = new YT.Player('player', {events: {
+            onReady({target}) {
+                const state = target.getPlayerState();
+                if (state === 1) started = true;
+                if (!started && state !== 3) target.playVideo();
+                setTimeout(() => {
+                    if (!started && [-1, 2, 5].includes(target.getPlayerState())) retryMuted(target);
+                }, 1800);
+            },
+            onAutoplayBlocked({target}) { retryMuted(target); },
+            onStateChange({target, data}) {
+                if (data === 1) {
+                    started = true;
+                    sound.textContent = '🔊 เปิดเสียง';
+                    sound.hidden = !target.isMuted();
+                }
+            },
+            onError() { started = true; sound.hidden = true; }
+        }});
+        sound.onclick = () => {
+            player.unMute();
+            if (player.getVolume() === 0) player.setVolume(70);
+            player.playVideo();
+            sound.hidden = true;
+        };
+    }
 </script>
-
+<script async src="https://www.youtube.com/iframe_api"></script>
 </html>
